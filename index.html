@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ sơ ứng tuyển</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2A22;
+    --ink-light:#4A4838;
+    --cream:#FBF7EC;
+    --cream-deep:#F1EAD6;
+    --card:#FFFFFF;
+    --green:#2F5233;
+    --green-dark:#1F3A23;
+    --green-bg:#E1EBE0;
+    --gold-dark:#8F6A17;
+    --sage:#2F5233;
+    --sage-bg:#E1EBE0;
+    --rust:#A8492F;
+    --rust-bg:#F3E1DA;
+    --slate:#6B6A5C;
+    --slate-bg:#EDE9DC;
+    --blue:#2E5C8A;
+    --blue-bg:#DDE7F1;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(47,82,51,0.04) 0%, transparent 45%),
+      radial-gradient(circle at 85% 92%, rgba(47,82,51,0.03) 0%, transparent 45%);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  /* Header */
+  .letterhead{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:22px;
+    border-bottom:1px solid rgba(47,82,51,0.2);
+    margin-bottom:28px;
+    flex-wrap:wrap;
+  }
+  .seal{
+    width:52px;height:52px;border-radius:50%;
+    border:2px solid var(--green);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-family:'Fraunces',serif;
+    font-size:20px;color:var(--green);
+    background:var(--green-bg);
+  }
+  .title-block{display:flex;align-items:center;gap:16px;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:32px;
+    margin:0;
+    letter-spacing:0.3px;
+    color:var(--ink);
+  }
+  .subtitle{
+    font-size:13.5px;
+    color:var(--slate);
+    margin-top:4px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .btn-add{
+    background:var(--green);
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:6px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    display:flex;align-items:center;gap:8px;
+    transition:transform 0.12s ease, background 0.12s ease;
+  }
+  .btn-add:hover{background:var(--green-dark);}
+  .btn-add:active{transform:scale(0.97);}
+
+  /* Stats */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.15);
+    border-radius:8px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .stat-num{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--green);
+  }
+  .stat-label{
+    font-size:11.5px;
+    color:var(--slate);
+    margin-top:4px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  /* Controls */
+  .controls{
+    display:flex;
+    gap:10px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .controls input[type=text], .controls select{
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.25);
+    color:var(--ink);
+    padding:10px 14px;
+    border-radius:6px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+  }
+  .controls input[type=text]{flex:1;min-width:180px;}
+  .controls select{cursor:pointer;}
+  .controls input::placeholder{color:var(--slate);}
+  .controls select option{color:#111;}
+
+  /* Cards */
+  .card-list{display:flex;flex-direction:column;gap:14px;}
+  .card{
+    background:var(--paper);
+    border-radius:12px;
+    padding:22px 24px 18px;
+    position:relative;
+    color:var(--ink);
+    border:1px solid rgba(27,42,74,0.08);
+    box-shadow:0 2px 10px rgba(20,30,50,0.06);
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{box-shadow:0 6px 20px rgba(20,30,50,0.1);}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+  }
+  .company{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0;
+    letter-spacing:0.1px;
+  }
+  .position{
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    color:var(--ink-light);
+    margin-top:3px;
+  }
+  .stamp{
+    flex-shrink:0;
+    border:1px solid;
+    border-radius:20px;
+    padding:6px 14px;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.2px;
+    white-space:nowrap;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    margin-top:16px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    color:var(--slate);
+  }
+  .meta-row span{display:flex;align-items:center;gap:6px;}
+  .meta-icon{color:var(--gold-dark);font-size:13.5px;}
+
+  .trail{
+    display:flex;
+    align-items:flex-start;
+    margin-top:20px;
+    padding:0 2px;
+  }
+  .trail-step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+    flex:1;
+  }
+  .trail-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#DCD6C6;
+    border:2px solid var(--paper);
+    box-shadow:0 0 0 1px #DCD6C6;
+    z-index:1;
+  }
+  .trail-dot.active{background:var(--green);box-shadow:0 0 0 1px var(--green);}
+  .trail-dot.terminal{background:var(--rust);box-shadow:0 0 0 1px var(--rust);}
+  .trail-line{
+    position:absolute;
+    top:4px;left:50%;right:-50%;
+    height:2px;
+    background:#DCD6C6;
+    z-index:0;
+  }
+  .trail-step:last-child .trail-line{display:none;}
+  .trail-line.active{background:var(--green);}
+  .trail-label{
+    font-family:'Inter',sans-serif;
+    font-size:10.5px;
+    font-weight:500;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    margin-top:8px;
+    text-align:center;
+  }
+  .trail-label.active{color:var(--green);font-weight:600;}
+  .trail-label.terminal{color:var(--rust);font-weight:600;}
+
+  .card-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid rgba(27,42,74,0.08);
+  }
+  .toggle-detail{
+    background:none;border:none;
+    color:var(--blue);
+    font-size:13px;
+    cursor:pointer;
+    padding:0;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+  }
+  .card-actions{display:flex;gap:16px;}
+  .icon-btn{
+    background:none;border:none;cursor:pointer;
+    color:var(--slate);
+    font-size:13px;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    padding:4px 6px;
+  }
+  .icon-btn:hover{color:var(--ink);}
+  .icon-btn.danger:hover{color:var(--rust);}
+
+  .detail-panel{
+    display:none;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed rgba(27,42,74,0.2);
+    font-size:13.5px;
+    color:var(--ink-light);
+    line-height:1.6;
+  }
+  .detail-panel.open{display:block;}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;}
+  .detail-item b{color:var(--ink);}
+  .detail-note{margin-top:10px;white-space:pre-wrap;}
+
+  /* Empty state */
+  .empty{
+    text-align:center;
+    padding:60px 20px;
+    background:rgba(247,243,234,0.05);
+    border:1px dashed rgba(247,243,234,0.25);
+    border-radius:10px;
+  }
+  .empty h3{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    margin:0 0 8px;
+  }
+  .empty p{
+    color:rgba(247,243,234,0.6);
+    font-size:14px;
+    margin:0 0 18px;
+  }
+
+  /* Modal */
+  .modal-overlay{
+    display:none;
+    position:fixed;inset:0;
+    background:rgba(20,26,40,0.6);
+    align-items:center;justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--green-dark);
+    color:#fff;
+    border-radius:10px;
+    width:100%;
+    max-width:560px;
+    max-height:88vh;
+    overflow-y:auto;
+    padding:26px 28px 24px;
+  }
+  .modal h2{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    margin:0 0 18px;
+    color:#fff;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-field{display:flex;flex-direction:column;gap:5px;}
+  .form-field.full{grid-column:1/-1;}
+  .form-field label{
+    font-size:12.5px;
+    font-weight:600;
+    color:#fff;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+  }
+  .form-field input, .form-field select, .form-field textarea{
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:6px;
+    padding:9px 11px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .form-field textarea{resize:vertical;min-height:60px;font-family:'Inter',sans-serif;}
+  .modal-actions{
+    display:flex;justify-content:flex-end;gap:10px;
+    margin-top:22px;
+  }
+  .btn-secondary{
+    background:none;
+    border:1px solid rgba(255,255,255,0.5);
+    color:#fff;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,0.1);}
+  .btn-primary{
+    background:#fff;
+    color:var(--green-dark);
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+  }
+  .btn-primary:hover{background:var(--cream-deep);}
+
+  .loading{
+    text-align:center;
+    padding:40px;
+    color:rgba(247,243,234,0.6);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+
+  /* Top nav */
+  .top-nav{
+    display:flex;gap:10px;max-width:920px;margin:0 auto 26px;
+  }
+  .top-nav-btn{
+    flex:1;
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.2);
+    color:var(--ink-light);
+    padding:14px 18px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .15s ease;
+  }
+  .top-nav-btn.active{background:var(--green);color:#fff;border-color:var(--green);}
+  .top-nav-btn:not(.active):hover{background:var(--green-bg);}
+
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* Sub nav (Phỏng vấn / Kiến thức) */
+  .sub-nav{
+    display:flex;gap:8px;margin-bottom:26px;
+    background:var(--cream-deep);padding:5px;border-radius:10px;width:fit-content;
+  }
+  .sub-nav-btn{
+    background:none;border:none;padding:9px 22px;border-radius:7px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    color:var(--slate);cursor:pointer;
+  }
+  .sub-nav-btn.active{background:var(--card);color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+  .subpage{display:none;}
+  .subpage.active{display:block;}
+
+  /* Pill tabs (danh mục chuyên ngành) */
+  .pill-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .pill-tab{
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.25);
+    color:var(--ink-light);
+    padding:8px 17px;
+    border-radius:20px;
+    font-family:'Inter',sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+  }
+  .pill-tab.active{background:var(--green);color:#fff;border-color:var(--green);}
+  .pill-tab:not(.active):hover{background:var(--green-bg);}
+
+  .section{margin-bottom:34px;}
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;flex-wrap:wrap;}
+  .section-head h2{font-family:'Fraunces',serif;font-size:19px;margin:0;color:var(--ink);}
+  .section-desc{font-size:12.5px;color:var(--slate);margin:0 0 14px;}
+
+  .btn-add.small{padding:8px 16px;font-size:13px;}
+
+  /* Q&A cards */
+  .qa-list{display:flex;flex-direction:column;gap:12px;margin-top:14px;}
+  .qa-card{
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.15);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .qa-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .qa-question{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--ink);margin:0;flex:1;}
+  .qa-answer{
+    margin-top:10px;
+    font-size:13.5px;
+    color:var(--ink-light);
+    line-height:1.65;
+    white-space:pre-wrap;
+    background:var(--cream-deep);
+    border-radius:6px;
+    padding:10px 12px;
+  }
+  .qa-answer.empty{color:var(--slate);font-style:italic;}
+  .qa-actions{display:flex;gap:12px;flex-shrink:0;}
+
+  /* Drive-style folder / file grid */
+  .breadcrumb{
+    display:flex;align-items:center;gap:6px;margin-bottom:16px;
+    font-size:13.5px;color:var(--slate);font-family:'IBM Plex Mono',monospace;
+  }
+  .breadcrumb span.link{color:var(--blue);cursor:pointer;}
+  .breadcrumb span.link:hover{text-decoration:underline;}
+
+  .folder-grid, .file-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:14px;
+  }
+  .folder-card, .file-card{
+    background:var(--card);
+    border:1px solid rgba(47,82,51,0.15);
+    border-radius:10px;
+    padding:18px 14px 14px;
+    cursor:pointer;
+    position:relative;
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .folder-card:hover, .file-card:hover{box-shadow:0 5px 16px rgba(0,0,0,0.1);transform:translateY(-2px);}
+  .item-icon{font-size:28px;margin-bottom:8px;}
+  .item-name{font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink);word-break:break-word;line-height:1.3;}
+  .item-sub{font-size:11px;color:var(--slate);margin-top:4px;}
+  .item-menu{position:absolute;top:8px;right:8px;display:flex;gap:4px;}
+  .item-menu button{
+    background:rgba(255,255,255,0.95);
+    border:1px solid rgba(0,0,0,0.08);
+    border-radius:4px;font-size:10.5px;padding:3px 7px;cursor:pointer;color:var(--slate);
+  }
+  .item-menu button:hover{color:var(--ink);}
+  .item-menu button.danger:hover{color:var(--rust);}
+
+  .file-editor-modal{max-width:840px;}
+  .file-editor-modal .fname-input{
+    width:100%;border:1px solid rgba(255,255,255,0.35);border-radius:6px;
+    padding:10px 12px;font-family:'Fraunces',serif;font-size:19px;font-weight:600;
+    margin-bottom:14px;background:rgba(255,255,255,0.08);color:#fff;
+  }
+
+  /* Rich text editor toolbar */
+  .rte-toolbar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:8px 8px 0 0;
+    padding:8px;
+    position:relative;
+  }
+  .rte-sep{width:1px;align-self:stretch;background:rgba(0,0,0,0.1);margin:2px 4px;}
+  .rte-btn{
+    background:none;border:1px solid transparent;border-radius:5px;
+    width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:14px;color:var(--ink);font-family:'Inter',sans-serif;
+  }
+  .rte-btn:hover{background:var(--green-bg);}
+  .rte-btn.active{background:var(--green);color:#fff;}
+  .rte-select{
+    border:1px solid rgba(0,0,0,0.15);border-radius:5px;padding:5px 6px;
+    font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);background:#fff;cursor:pointer;
+  }
+  .rte-color-wrap{position:relative;width:30px;height:30px;}
+  .rte-color-wrap input[type=color]{
+    position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+  }
+  .rte-color-swatch{
+    position:absolute;bottom:4px;left:5px;right:5px;height:4px;border-radius:2px;pointer-events:none;
+  }
+  .rte-color-icon{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:13px;pointer-events:none;}
+
+  .rte-popover{
+    display:none;position:absolute;top:44px;left:8px;z-index:20;
+    background:#fff;border:1px solid rgba(0,0,0,0.12);border-radius:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.18);padding:12px;
+    font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);
+    min-width:180px;
+  }
+  .rte-popover.open{display:block;}
+  .rte-popover label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;}
+  .rte-popover input[type=number]{width:56px;border:1px solid #D8D2C0;border-radius:5px;padding:4px 6px;}
+  .rte-popover .rte-popover-btn{
+    width:100%;background:var(--green);color:#fff;border:none;border-radius:5px;
+    padding:7px;cursor:pointer;font-weight:600;font-size:12.5px;margin-top:2px;
+  }
+  .rte-popover .shape-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .rte-popover .shape-opt{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    border:1px solid #E4DFCF;border-radius:6px;padding:8px 10px;cursor:pointer;background:#FAF7ED;
+    font-size:10.5px;color:var(--ink-light);
+  }
+  .rte-popover .shape-opt:hover{border-color:var(--green);background:var(--green-bg);}
+  .rte-hint{font-size:11px;color:var(--slate);padding:6px 8px;font-family:'Inter',sans-serif;}
+
+  .rte-content{
+    min-height:320px;max-height:52vh;overflow-y:auto;
+    width:100%;box-sizing:border-box;
+    border:1px solid rgba(255,255,255,0.3);border-top:none;
+    border-radius:0 0 6px 6px;
+    padding:16px 18px;
+    font-family:'Inter',sans-serif;font-size:14px;line-height:1.65;color:var(--ink);
+    background:#fff;
+  }
+  .rte-content:focus{outline:none;}
+  .rte-content table.rte-table{border-collapse:collapse;margin:10px 0;width:auto;}
+  .rte-content table.rte-table td{
+    border:1px solid #B9B2A0;padding:8px 10px;min-width:60px;min-height:20px;vertical-align:top;
+  }
+  .rte-content table.rte-table td.cell-selecting{background:var(--green-bg);outline:2px solid var(--green);}
+  .rte-content .rte-shape{outline:none;}
+  .rte-content .rte-shape:focus{box-shadow:0 0 0 2px var(--blue);}
+  .rte-content mark{background:#FFF1A8;padding:0 1px;}
+  .rte-content ul, .rte-content ol{padding-left:24px;margin:8px 0;}
+
+  .rte-merge-mode .rte-content{cursor:crosshair;}
+
+  .file-editor-modal .modal-actions{margin-top:14px;}
+
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .btn-save{
+    background:var(--card);
+    border:1px solid var(--green);
+    color:var(--green);
+    padding:10px 16px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .15s ease;
+  }
+  .btn-save:hover{background:var(--green-bg);}
+  .btn-save:active{transform:scale(0.97);}
+
+  .save-toast{
+    position:fixed;
+    top:20px;left:50%;
+    transform:translateX(-50%) translateY(-16px);
+    background:var(--green-dark);
+    color:#fff;
+    padding:11px 22px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:200;
+  }
+  .save-toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .form-grid{grid-template-columns:1fr;}
+    .letterhead{flex-direction:column;align-items:flex-start;}
+    .btn-add{width:100%;justify-content:center;}
+    .header-actions{width:100%;flex-direction:column;}
+    .btn-save{width:100%;}
+    .top-nav{flex-direction:column;}
+  }
+
+  .know-actions{display:flex;gap:10px;}
+  .btn-add.outline{background:none;border:1px solid var(--green);color:var(--green);}
+  .btn-add.outline:hover{background:var(--green-bg);}
+
+  .upload-drop{
+    border:2px dashed rgba(47,82,51,0.3);
+    border-radius:10px;
+    padding:28px 16px;
+    text-align:center;
+    position:relative;
+    cursor:pointer;
+    background:var(--cream-deep);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .upload-drop:hover{border-color:var(--green);background:var(--green-bg);}
+  .upload-drop input[type=file]{
+    position:absolute;inset:0;opacity:0;cursor:pointer;
+  }
+  .upload-icon{font-size:32px;margin-bottom:8px;}
+  .upload-hint{font-size:11.5px;color:var(--slate);margin-top:4px;font-family:'Inter',sans-serif;}
+  .upload-selected-name{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;color:var(--ink);word-break:break-word;}
+  .upload-error{color:var(--rust);font-size:12.5px;margin-top:8px;font-family:'Inter',sans-serif;min-height:16px;}
+
+  .preview-box{
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:10px;
+    padding:30px 16px;
+    margin-bottom:6px;
+  }
+  .preview-name{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:#fff;word-break:break-word;margin-top:4px;}
+  .preview-box .upload-hint{color:rgba(255,255,255,0.7);}
+
+  .item-badge{
+    position:absolute;bottom:8px;right:8px;
+    font-size:9.5px;font-family:'Inter',sans-serif;font-weight:600;
+    background:var(--green-bg);color:var(--green);
+    padding:2px 6px;border-radius:4px;letter-spacing:0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <button class="top-nav-btn active" id="navJobs" onclick="switchPage('jobs')">📋 Hồ sơ ứng tuyển</button>
+  <button class="top-nav-btn" id="navKnowledge" onclick="switchPage('knowledge')">📚 Kiến thức cần chuẩn bị</button>
+</div>
+
+<div class="wrap page active" id="page-jobs">
+
+  <div class="letterhead">
+    <div class="title-block">
+      <div class="seal">HS</div>
+      <div>
+        <h1>Hồ sơ ứng tuyển</h1>
+        <div class="subtitle">theo dõi hành trình tìm việc của bạn</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-save" id="btnManualSave" title="Lưu dữ liệu ngay">💾 Lưu</button>
+      <button class="btn-add" id="btnOpenAdd">+ Thêm đơn ứng tuyển</button>
+    </div>
+  </div>
+
+  <div class="save-toast" id="saveToast">✓ Đã lưu dữ liệu</div>
+
+  <div class="stats" id="statsBar"></div>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Tìm theo công ty hoặc vị trí...">
+    <select id="filterStatus">
+      <option value="all">Tất cả trạng thái</option>
+      <option value="Đã nộp - chờ phản hồi">Đã nộp - chờ phản hồi</option>
+      <option value="Đã phản hồi">Đã phản hồi</option>
+      <option value="Mời phỏng vấn">Mời phỏng vấn</option>
+      <option value="Nhận offer">Nhận offer</option>
+      <option value="Từ chối">Từ chối</option>
+    </select>
+    <select id="sortOrder">
+      <option value="desc">Mới nhất trước</option>
+      <option value="asc">Cũ nhất trước</option>
+    </select>
+  </div>
+
+  <div id="listContainer"><div class="loading">Đang tải dữ liệu...</div></div>
+</div>
+
+<div class="wrap page" id="page-knowledge">
+
+  <div class="letterhead">
+    <div class="title-block">
+      <div class="seal">KT</div>
+      <div>
+        <h1>Kiến thức cần chuẩn bị</h1>
+        <div class="subtitle">chuẩn bị hành trang trước khi phỏng vấn</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-nav">
+    <button class="sub-nav-btn active" id="subNavInterview" onclick="switchKnowSub('interview')">Phỏng vấn</button>
+    <button class="sub-nav-btn" id="subNavKnowledge" onclick="switchKnowSub('knowledge')">Kiến thức</button>
+  </div>
+
+  <div class="subpage active" id="subpage-interview">
+    <div class="section">
+      <div class="section-head">
+        <h2>Câu hỏi cơ bản</h2>
+        <button class="btn-add small" onclick="openQAModal('basic')">+ Thêm câu hỏi</button>
+      </div>
+      <div class="section-desc">Những câu hỏi phỏng vấn thường gặp, áp dụng cho mọi vị trí.</div>
+      <div id="qaListBasic" class="qa-list"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Câu hỏi chuyên ngành</h2>
+        <button class="btn-add small" onclick="openQAModal('spec')">+ Thêm câu hỏi</button>
+      </div>
+      <div class="pill-tabs" id="specTabs"></div>
+      <div id="qaListSpec" class="qa-list"></div>
+    </div>
+  </div>
+
+  <div class="subpage" id="subpage-knowledge">
+    <div class="pill-tabs" id="knowCatTabs"></div>
+    <div class="breadcrumb" id="knowBreadcrumb"></div>
+    <div class="section-head">
+      <div></div>
+      <div class="know-actions">
+        <button class="btn-add small outline" id="btnUploadKnowItem" style="display:none;">📎 Tải file lên</button>
+        <button class="btn-add small" id="btnAddKnowItem">+ Thêm mục lớn</button>
+      </div>
+    </div>
+    <div id="knowContent" class="folder-grid"></div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">Thêm đơn ứng tuyển</h2>
+    <form id="appForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Công ty</label>
+          <input type="text" id="fCompany" placeholder="VD: Công ty ABC">
+        </div>
+        <div class="form-field full">
+          <label>Vị trí ứng tuyển</label>
+          <input type="text" id="fPosition" placeholder="VD: Nhân viên Marketing">
+        </div>
+        <div class="form-field">
+          <label>Ngày ứng tuyển</label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="form-field">
+          <label>Trạng thái</label>
+          <select id="fStatus">
+            <option>Đã nộp - chờ phản hồi</option>
+            <option>Đã phản hồi</option>
+            <option>Mời phỏng vấn</option>
+            <option>Nhận offer</option>
+            <option>Từ chối</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label>Địa chỉ công ty</label>
+          <input type="text" id="fLocation" placeholder="VD: Quận 1, TP.HCM">
+        </div>
+        <div class="form-field">
+          <label>Nguồn tin tuyển dụng</label>
+          <input type="text" id="fSource" placeholder="VD: LinkedIn, TopCV...">
+        </div>
+        <div class="form-field">
+          <label>Mức lương</label>
+          <input type="text" id="fSalary" placeholder="VD: 15-20 triệu">
+        </div>
+        <div class="form-field">
+          <label>Người liên hệ</label>
+          <input type="text" id="fContact" placeholder="VD: Chị Lan - HR">
+        </div>
+        <div class="form-field">
+          <label>Ngày phỏng vấn</label>
+          <input type="date" id="fInterviewDate">
+        </div>
+        <div class="form-field full">
+          <label>Link tin tuyển dụng</label>
+          <input type="text" id="fLink" placeholder="https://...">
+        </div>
+        <div class="form-field full">
+          <label>Ghi chú</label>
+          <textarea id="fNote" placeholder="Ghi chú thêm..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCancel">Hủy</button>
+        <button type="submit" class="btn-primary">Lưu đơn ứng tuyển</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: thêm/sửa câu hỏi phỏng vấn -->
+<div class="modal-overlay" id="qaModalOverlay">
+  <div class="modal">
+    <h2 id="qaModalTitle">Thêm câu hỏi</h2>
+    <form id="qaForm">
+      <input type="hidden" id="qaEditId">
+      <input type="hidden" id="qaType">
+      <input type="hidden" id="qaCat">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Câu hỏi</label>
+          <input type="text" id="qaQuestion" placeholder="VD: Hãy giới thiệu về bản thân bạn">
+        </div>
+        <div class="form-field full">
+          <label>Câu trả lời</label>
+          <textarea id="qaAnswer" rows="5" placeholder="Ghi câu trả lời của bạn ở đây..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="qaBtnCancel">Hủy</button>
+        <button type="submit" class="btn-primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: thêm mục lớn / mục nhỏ / đổi tên -->
+<div class="modal-overlay" id="nameModalOverlay">
+  <div class="modal">
+    <h2 id="nameModalTitle">Thêm mục</h2>
+    <form id="nameForm">
+      <div class="form-field full">
+        <label id="nameModalLabel">Tên mục</label>
+        <input type="text" id="nameInput" placeholder="Nhập tên...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="nameBtnCancel">Hủy</button>
+        <button type="submit" class="btn-primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: soạn nội dung tệp ghi chú -->
+<div class="modal-overlay" id="fileModalOverlay">
+  <div class="modal file-editor-modal">
+    <input type="text" class="fname-input" id="fileNameInput" placeholder="Tên tệp">
+
+    <div class="rte-toolbar" id="rteToolbar">
+      <select class="rte-select" id="rteFontSize" title="Cỡ chữ">
+        <option value="2">Nhỏ</option>
+        <option value="3" selected>Bình thường</option>
+        <option value="4">Hơi lớn</option>
+        <option value="5">Lớn</option>
+        <option value="6">Rất lớn</option>
+        <option value="7">Khổng lồ</option>
+      </select>
+      <div class="rte-sep"></div>
+      <button type="button" class="rte-btn" id="rteBold" title="In đậm"><b>B</b></button>
+      <button type="button" class="rte-btn" id="rteItalic" title="In nghiêng"><i>I</i></button>
+      <button type="button" class="rte-btn" id="rteUnderline" title="Gạch chân"><u>U</u></button>
+      <button type="button" class="rte-btn" id="rteStrike" title="Gạch ngang"><s>S</s></button>
+      <div class="rte-sep"></div>
+      <div class="rte-color-wrap" title="Màu chữ">
+        <span class="rte-color-icon">A</span>
+        <span class="rte-color-swatch" id="rteTextColorSwatch" style="background:#2B2A22;"></span>
+        <input type="color" id="rteTextColor" value="#2B2A22">
+      </div>
+      <div class="rte-color-wrap" title="Highlight">
+        <span class="rte-color-icon">🖊</span>
+        <span class="rte-color-swatch" id="rteHighlightSwatch" style="background:#FFF1A8;"></span>
+        <input type="color" id="rteHighlight" value="#fff1a8">
+      </div>
+      <button type="button" class="rte-btn" id="rteClearHighlight" title="Bỏ highlight">⌫🖊</button>
+      <div class="rte-sep"></div>
+      <select class="rte-select" id="rteListStyle" title="Chấm đầu hàng">
+        <option value="">Danh sách...</option>
+        <option value="disc">• Chấm tròn</option>
+        <option value="circle">◦ Chấm rỗng</option>
+        <option value="square">▪ Vuông</option>
+        <option value="decimal">1. Số thứ tự</option>
+      </select>
+      <div class="rte-sep"></div>
+      <button type="button" class="rte-btn" id="rteAlignLeft" title="Căn trái">⯇</button>
+      <button type="button" class="rte-btn" id="rteAlignCenter" title="Căn giữa">☰</button>
+      <button type="button" class="rte-btn" id="rteAlignRight" title="Căn phải">⯈</button>
+      <div class="rte-sep"></div>
+      <div style="position:relative;">
+        <button type="button" class="rte-btn" id="rteTableBtn" title="Chèn bảng">⊞</button>
+        <div class="rte-popover" id="tablePopover">
+          <label>Số hàng <input type="number" id="tableRows" value="3" min="1" max="20"></label>
+          <label>Số cột <input type="number" id="tableCols" value="3" min="1" max="10"></label>
+          <button type="button" class="rte-popover-btn" id="tableInsertBtn">Chèn bảng</button>
+          <div class="rte-hint">Chọn 2 ô rồi bấm "Gộp ô" để gộp.</div>
+        </div>
+      </div>
+      <button type="button" class="rte-btn" id="rteMergeBtn" title="Gộp ô đã chọn">⛶</button>
+      <div style="position:relative;">
+        <button type="button" class="rte-btn" id="rteShapeBtn" title="Chèn hình">◇</button>
+        <div class="rte-popover" id="shapePopover">
+          <div class="shape-row">
+            <div class="shape-opt" data-shape="rect">▭<span>Chữ nhật</span></div>
+            <div class="shape-opt" data-shape="rounded">▢<span>Bo góc</span></div>
+            <div class="shape-opt" data-shape="circle">⬤<span>Tròn</span></div>
+            <div class="shape-opt" data-shape="note">🗒<span>Ghi chú</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rte-sep"></div>
+      <button type="button" class="rte-btn" id="rteClearFormat" title="Xóa định dạng">⨯</button>
+    </div>
+    <div class="rte-content" id="fileContentEditable" contenteditable="true"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="fileBtnCancel">Đóng</button>
+      <button type="button" class="btn-primary" id="fileBtnSave">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: tải file Word/Excel/PDF... lên -->
+<div class="modal-overlay" id="uploadModalOverlay">
+  <div class="modal">
+    <h2>Tải file lên</h2>
+    <form id="uploadForm">
+      <div class="form-field full">
+        <label>Chọn tệp (Word, Excel, PDF, PowerPoint...)</label>
+        <div class="upload-drop" id="uploadDropZone">
+          <input type="file" id="uploadFileInput" accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.csv,.txt">
+          <div id="uploadPlaceholder">
+            <div class="upload-icon">📎</div>
+            <div>Nhấn để chọn tệp</div>
+            <div class="upload-hint">Dung lượng tối đa 3MB</div>
+          </div>
+          <div id="uploadSelected" style="display:none;">
+            <div class="upload-icon" id="uploadSelectedIcon">📄</div>
+            <div id="uploadSelectedName" class="upload-selected-name"></div>
+            <div id="uploadSelectedSize" class="upload-hint"></div>
+          </div>
+        </div>
+        <div class="upload-error" id="uploadError"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="uploadBtnCancel">Hủy</button>
+        <button type="submit" class="btn-primary" id="uploadBtnSave">Tải lên</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: xem thông tin & tải xuống tệp đã upload -->
+<div class="modal-overlay" id="previewModalOverlay">
+  <div class="modal">
+    <h2>Chi tiết tệp</h2>
+    <div class="preview-box">
+      <div class="upload-icon" id="previewIcon">📄</div>
+      <div class="preview-name" id="previewName"></div>
+      <div class="upload-hint" id="previewMeta"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="previewBtnClose">Đóng</button>
+      <button type="button" class="btn-primary" id="previewBtnDownload">⬇ Tải xuống</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'job-applications';
+let applications = [];
+let expandedIds = new Set();
+
+const statusColors = {
+  'Đã nộp - chờ phản hồi': {border:'#5C6B7A', bg:'#E7EAEE', text:'#3D4954'},
+  'Đã phản hồi': {border:'#2E5C8A', bg:'#DDE7F1', text:'#1F3E5D'},
+  'Mời phỏng vấn': {border:'#8F6A17', bg:'#F3E7CC', text:'#6B4F0F'},
+  'Nhận offer': {border:'#4F7A5A', bg:'#E3ECE3', text:'#345140'},
+  'Từ chối': {border:'#A8492F', bg:'#F3E1DA', text:'#7A3521'},
+  'Ngừng ứng tuyển': {border:'#8A8577', bg:'#EBE8DE', text:'#5E5A4E'}
+};
+
+const stageOrder = ['Đã nộp - chờ phản hồi','Đã phản hồi','Mời phỏng vấn','Nhận offer'];
+
+function fmtDate(d){
+  if(!d) return '';
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+function escapeHtml(str){
+  if(!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function loadData(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    applications = res && res.value ? JSON.parse(res.value) : [];
+  }catch(e){
+    applications = [];
+  }
+  render();
+}
+
+async function saveData(){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(applications), false);
+  }catch(e){
+    console.error('Lỗi lưu dữ liệu:', e);
+  }
+}
+
+function computeStats(){
+  const total = applications.length;
+  const waiting = applications.filter(a=>a.status==='Đã nộp - chờ phản hồi').length;
+  const interview = applications.filter(a=>a.status==='Mời phỏng vấn').length;
+  const offer = applications.filter(a=>a.status==='Nhận offer').length;
+  const rejected = applications.filter(a=>a.status==='Từ chối').length;
+  return {total,waiting,interview,offer,rejected};
+}
+
+function renderStats(){
+  const s = computeStats();
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${s.total}</div><div class="stat-label">Tổng đơn</div></div>
+    <div class="stat-card"><div class="stat-num">${s.waiting}</div><div class="stat-label">Chờ phản hồi</div></div>
+    <div class="stat-card"><div class="stat-num">${s.interview}</div><div class="stat-label">Phỏng vấn</div></div>
+    <div class="stat-card"><div class="stat-num">${s.offer}</div><div class="stat-label">Offer</div></div>
+    <div class="stat-card"><div class="stat-num">${s.rejected}</div><div class="stat-label">Từ chối</div></div>
+  `;
+}
+
+function getFiltered(){
+  const search = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filter = document.getElementById('filterStatus').value;
+  const order = document.getElementById('sortOrder').value;
+
+  let list = applications.filter(a=>{
+    const matchSearch = !search || a.company.toLowerCase().includes(search) || a.position.toLowerCase().includes(search);
+    const matchFilter = filter === 'all' || a.status === filter;
+    return matchSearch && matchFilter;
+  });
+
+  list.sort((a,b)=>{
+    const cmp = a.date.localeCompare(b.date);
+    return order === 'desc' ? -cmp : cmp;
+  });
+
+  return list;
+}
+
+function renderTrail(status){
+  const idx = stageOrder.indexOf(status);
+  const isTerminal = status === 'Từ chối';
+  const shortLabels = {
+    'Đã nộp - chờ phản hồi':'Đã nộp',
+    'Đã phản hồi':'Phản hồi',
+    'Mời phỏng vấn':'Phỏng vấn',
+    'Nhận offer':'Offer'
+  };
+  let steps = '';
+  stageOrder.forEach((stage, i)=>{
+    const done = !isTerminal && i <= idx;
+    const isLast = i === stageOrder.length - 1;
+    steps += `
+      <div class="trail-step">
+        ${!isLast ? `<div class="trail-line ${done && i < idx ? 'active' : ''}"></div>` : ''}
+        <div class="trail-dot ${done ? 'active' : ''}"></div>
+        <div class="trail-label ${done ? 'active' : ''}">${shortLabels[stage]}</div>
+      </div>`;
+  });
+  return `<div class="trail">${steps}</div>`;
+}
+
+function render(){
+  renderStats();
+  const list = getFiltered();
+  const container = document.getElementById('listContainer');
+
+  if(applications.length === 0){
+    container.innerHTML = `
+      <div class="empty">
+        <h3>Chưa có đơn ứng tuyển nào</h3>
+        <p>Bắt đầu ghi lại hành trình tìm việc của bạn.</p>
+      </div>`;
+    return;
+  }
+
+  if(list.length === 0){
+    container.innerHTML = `<div class="empty"><h3>Không tìm thấy kết quả</h3><p>Thử điều chỉnh bộ lọc hoặc từ khóa tìm kiếm.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="card-list">${list.map(a=>renderCard(a)).join('')}</div>`;
+}
+
+function renderCard(a){
+  const c = statusColors[a.status] || statusColors['Đã nộp - chờ phản hồi'];
+  const isOpen = expandedIds.has(a.id);
+  const hasDetail = a.location || a.source || a.salary || a.contact || a.link || a.note || a.interviewDate;
+
+  return `
+  <div class="card">
+    <div class="card-top">
+      <div>
+        <p class="company">${escapeHtml(a.company)}</p>
+        <div class="position">${escapeHtml(a.position)}</div>
+      </div>
+      <div class="stamp" style="border-color:${c.border};color:${c.text};background:${c.bg};">${escapeHtml(a.status)}</div>
+    </div>
+    <div class="meta-row">
+      <span><span class="meta-icon">📅</span> ${fmtDate(a.date)}</span>
+      ${a.location ? `<span><span class="meta-icon">📍</span> ${escapeHtml(a.location)}</span>` : ''}
+      ${a.interviewDate ? `<span><span class="meta-icon">🗓️</span> PV: ${fmtDate(a.interviewDate)}</span>` : ''}
+    </div>
+    ${renderTrail(a.status)}
+    <div class="card-footer">
+      <button class="toggle-detail" onclick="toggleDetail('${a.id}')">${isOpen ? 'Ẩn chi tiết ▲' : (hasDetail ? 'Xem chi tiết ▾' : 'Thêm ghi chú ▾')}</button>
+      <div class="card-actions">
+        <button class="icon-btn" onclick="openEditModal('${a.id}')">Sửa</button>
+        <button class="icon-btn danger" onclick="deleteApp('${a.id}')">Xóa</button>
+      </div>
+    </div>
+    <div class="detail-panel ${isOpen ? 'open' : ''}">
+      <div class="detail-grid">
+        ${a.source ? `<div class="detail-item"><b>Nguồn:</b> ${escapeHtml(a.source)}</div>` : ''}
+        ${a.salary ? `<div class="detail-item"><b>Mức lương:</b> ${escapeHtml(a.salary)}</div>` : ''}
+        ${a.contact ? `<div class="detail-item"><b>Người liên hệ:</b> ${escapeHtml(a.contact)}</div>` : ''}
+        ${a.link ? `<div class="detail-item"><b>Link tin:</b> <a href="${escapeHtml(a.link)}" target="_blank" style="color:var(--blue);">Xem tin tuyển dụng</a></div>` : ''}
+      </div>
+      ${a.note ? `<div class="detail-note"><b>Ghi chú:</b> ${escapeHtml(a.note)}</div>` : ''}
+      ${!hasDetail ? '<div style="color:var(--slate);">Chưa có thông tin chi tiết.</div>' : ''}
+    </div>
+  </div>`;
+}
+
+function toggleDetail(id){
+  if(expandedIds.has(id)) expandedIds.delete(id);
+  else expandedIds.add(id);
+  render();
+}
+
+function openAddModal(){
+  document.getElementById('modalTitle').textContent = 'Thêm đơn ứng tuyển';
+  document.getElementById('appForm').reset();
+  document.getElementById('editId').value = '';
+  document.getElementById('fDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openEditModal(id){
+  const a = applications.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('modalTitle').textContent = 'Sửa đơn ứng tuyển';
+  document.getElementById('editId').value = a.id;
+  document.getElementById('fCompany').value = a.company;
+  document.getElementById('fPosition').value = a.position;
+  document.getElementById('fDate').value = a.date;
+  document.getElementById('fStatus').value = a.status;
+  document.getElementById('fLocation').value = a.location || '';
+  document.getElementById('fSource').value = a.source || '';
+  document.getElementById('fSalary').value = a.salary || '';
+  document.getElementById('fContact').value = a.contact || '';
+  document.getElementById('fInterviewDate').value = a.interviewDate || '';
+  document.getElementById('fLink').value = a.link || '';
+  document.getElementById('fNote').value = a.note || '';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+async function deleteApp(id){
+  if(!confirm('Xóa đơn ứng tuyển này?')) return;
+  applications = applications.filter(a=>a.id!==id);
+  await saveData();
+  render();
+}
+
+document.getElementById('btnOpenAdd').addEventListener('click', openAddModal);
+
+let saveToastTimer = null;
+function showSaveToast(){
+  const toast = document.getElementById('saveToast');
+  toast.classList.add('show');
+  clearTimeout(saveToastTimer);
+  saveToastTimer = setTimeout(()=>toast.classList.remove('show'), 1800);
+}
+document.getElementById('btnManualSave').addEventListener('click', async ()=>{
+  const btn = document.getElementById('btnManualSave');
+  btn.disabled = true;
+  const original = btn.textContent;
+  btn.textContent = 'Đang lưu...';
+  await saveData();
+  btn.textContent = original;
+  btn.disabled = false;
+  showSaveToast();
+});
+document.getElementById('btnCancel').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id==='modalOverlay') closeModal();
+});
+
+document.getElementById('appForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('editId').value;
+  const data = {
+    company: document.getElementById('fCompany').value.trim(),
+    position: document.getElementById('fPosition').value.trim(),
+    date: document.getElementById('fDate').value,
+    status: document.getElementById('fStatus').value,
+    location: document.getElementById('fLocation').value.trim(),
+    source: document.getElementById('fSource').value.trim(),
+    salary: document.getElementById('fSalary').value.trim(),
+    contact: document.getElementById('fContact').value.trim(),
+    interviewDate: document.getElementById('fInterviewDate').value,
+    link: document.getElementById('fLink').value.trim(),
+    note: document.getElementById('fNote').value.trim()
+  };
+
+  if(id){
+    const idx = applications.findIndex(a=>a.id===id);
+    if(idx>-1) applications[idx] = {...applications[idx], ...data};
+  }else{
+    data.id = 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+    applications.push(data);
+  }
+
+  await saveData();
+  closeModal();
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', render);
+document.getElementById('filterStatus').addEventListener('change', render);
+document.getElementById('sortOrder').addEventListener('change', render);
+
+loadData();
+
+/* ================= TRANG KIẾN THỨC CẦN CHUẨN BỊ ================= */
+
+const CAT_LABELS = {marketing:'Marketing', production:'Sản xuất', logistics:'Logistic', project:'Dự án'};
+const KNOW_CAT_LABELS = {marketing:'Marketing', production:'Sản xuất', logistics:'Logistic', project:'Dự án', tools:'Công cụ'};
+
+const KQA_KEY = 'interview-qa';
+const KB_KEY = 'knowledge-base';
+
+let interviewData = {basic:[], spec:{marketing:[],production:[],logistics:[],project:[]}};
+let knowledgeData = {marketing:[],production:[],logistics:[],project:[],tools:[]};
+let currentSpecCat = 'marketing';
+let currentKnowCat = 'marketing';
+let currentFolderId = null;
+let currentFileId = null;
+let nameModalMode = 'folder';
+let nameModalTargetId = null;
+
+async function loadKnowledgeAll(){
+  try{
+    const r1 = await window.storage.get(KQA_KEY, false);
+    if(r1 && r1.value){
+      const parsed = JSON.parse(r1.value);
+      interviewData = {
+        basic: parsed.basic || [],
+        spec: {
+          marketing: (parsed.spec && parsed.spec.marketing) || [],
+          production: (parsed.spec && parsed.spec.production) || [],
+          logistics: (parsed.spec && parsed.spec.logistics) || [],
+          project: (parsed.spec && parsed.spec.project) || []
+        }
+      };
+    }
+  }catch(e){}
+  try{
+    const r2 = await window.storage.get(KB_KEY, false);
+    if(r2 && r2.value){
+      const parsed = JSON.parse(r2.value);
+      knowledgeData = {
+        marketing: parsed.marketing || [],
+        production: parsed.production || [],
+        logistics: parsed.logistics || [],
+        project: parsed.project || [],
+        tools: parsed.tools || []
+      };
+    }
+  }catch(e){}
+  renderInterview();
+  renderKnowledgeCatTabs();
+  renderKnowledgeBase();
+}
+
+async function saveInterviewData(){
+  try{ await window.storage.set(KQA_KEY, JSON.stringify(interviewData), false); }
+  catch(e){ console.error('Lỗi lưu câu hỏi phỏng vấn:', e); }
+}
+async function saveKnowledgeData(){
+  try{ await window.storage.set(KB_KEY, JSON.stringify(knowledgeData), false); }
+  catch(e){ console.error('Lỗi lưu kiến thức:', e); }
+}
+
+function switchPage(page){
+  document.getElementById('page-jobs').classList.toggle('active', page==='jobs');
+  document.getElementById('page-knowledge').classList.toggle('active', page==='knowledge');
+  document.getElementById('navJobs').classList.toggle('active', page==='jobs');
+  document.getElementById('navKnowledge').classList.toggle('active', page==='knowledge');
+}
+
+function switchKnowSub(sub){
+  document.getElementById('subpage-interview').classList.toggle('active', sub==='interview');
+  document.getElementById('subpage-knowledge').classList.toggle('active', sub==='knowledge');
+  document.getElementById('subNavInterview').classList.toggle('active', sub==='interview');
+  document.getElementById('subNavKnowledge').classList.toggle('active', sub==='knowledge');
+}
+
+/* ---- Câu hỏi phỏng vấn ---- */
+function renderSpecTabs(){
+  const tabs = document.getElementById('specTabs');
+  tabs.innerHTML = Object.keys(CAT_LABELS).map(k=>
+    `<button class="pill-tab ${k===currentSpecCat?'active':''}" onclick="switchSpecCat('${k}')">${CAT_LABELS[k]}</button>`
+  ).join('');
+}
+function switchSpecCat(cat){
+  currentSpecCat = cat;
+  renderInterview();
+}
+
+function renderQACard(item, type){
+  const hasAnswer = item.a && item.a.trim();
+  return `
+  <div class="qa-card">
+    <div class="qa-card-top">
+      <p class="qa-question">${escapeHtml(item.q)}</p>
+      <div class="qa-actions">
+        <button class="icon-btn" onclick="openQAModal('${type}','${item.id}')">Sửa</button>
+        <button class="icon-btn danger" onclick="deleteQA('${type}','${item.id}')">Xóa</button>
+      </div>
+    </div>
+    <div class="qa-answer ${hasAnswer?'':'empty'}">${hasAnswer ? escapeHtml(item.a) : 'Chưa có câu trả lời.'}</div>
+  </div>`;
+}
+
+function renderInterview(){
+  renderSpecTabs();
+  const basicContainer = document.getElementById('qaListBasic');
+  basicContainer.innerHTML = interviewData.basic.length
+    ? interviewData.basic.map(q=>renderQACard(q,'basic')).join('')
+    : `<div class="empty"><h3>Chưa có câu hỏi nào</h3><p>Thêm những câu hỏi phỏng vấn cơ bản bạn cần chuẩn bị.</p></div>`;
+
+  const specContainer = document.getElementById('qaListSpec');
+  const specList = interviewData.spec[currentSpecCat] || [];
+  specContainer.innerHTML = specList.length
+    ? specList.map(q=>renderQACard(q,'spec')).join('')
+    : `<div class="empty"><h3>Chưa có câu hỏi nào</h3><p>Thêm câu hỏi chuyên ngành ${CAT_LABELS[currentSpecCat]}.</p></div>`;
+}
+
+function openQAModal(type, id){
+  document.getElementById('qaType').value = type;
+  document.getElementById('qaCat').value = type==='spec' ? currentSpecCat : '';
+  if(id){
+    const list = type==='basic' ? interviewData.basic : interviewData.spec[currentSpecCat];
+    const item = list.find(x=>x.id===id);
+    if(!item) return;
+    document.getElementById('qaModalTitle').textContent = 'Sửa câu hỏi';
+    document.getElementById('qaEditId').value = id;
+    document.getElementById('qaQuestion').value = item.q;
+    document.getElementById('qaAnswer').value = item.a || '';
+  }else{
+    document.getElementById('qaModalTitle').textContent = type==='basic' ? 'Thêm câu hỏi cơ bản' : `Thêm câu hỏi - ${CAT_LABELS[currentSpecCat]}`;
+    document.getElementById('qaEditId').value = '';
+    document.getElementById('qaQuestion').value = '';
+    document.getElementById('qaAnswer').value = '';
+  }
+  document.getElementById('qaModalOverlay').classList.add('open');
+}
+
+async function deleteQA(type, id){
+  if(!confirm('Xóa câu hỏi này?')) return;
+  if(type==='basic'){
+    interviewData.basic = interviewData.basic.filter(x=>x.id!==id);
+  }else{
+    interviewData.spec[currentSpecCat] = interviewData.spec[currentSpecCat].filter(x=>x.id!==id);
+  }
+  await saveInterviewData();
+  renderInterview();
+}
+
+document.getElementById('qaForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const type = document.getElementById('qaType').value;
+  const cat = document.getElementById('qaCat').value || currentSpecCat;
+  const id = document.getElementById('qaEditId').value;
+  const q = document.getElementById('qaQuestion').value.trim();
+  const a = document.getElementById('qaAnswer').value.trim();
+  if(!q){ document.getElementById('qaModalOverlay').classList.remove('open'); return; }
+
+  const list = type==='basic' ? interviewData.basic : interviewData.spec[cat];
+  if(id){
+    const idx = list.findIndex(x=>x.id===id);
+    if(idx>-1){ list[idx].q=q; list[idx].a=a; }
+  }else{
+    list.push({id:'qa_'+Date.now()+'_'+Math.random().toString(36).slice(2,8), q, a});
+  }
+  await saveInterviewData();
+  document.getElementById('qaModalOverlay').classList.remove('open');
+  renderInterview();
+});
+document.getElementById('qaBtnCancel').addEventListener('click', ()=>document.getElementById('qaModalOverlay').classList.remove('open'));
+document.getElementById('qaModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='qaModalOverlay') e.currentTarget.classList.remove('open'); });
+
+/* ---- Kiến thức (kiểu Drive: mục lớn > mục nhỏ) ---- */
+function renderKnowledgeCatTabs(){
+  const tabs = document.getElementById('knowCatTabs');
+  tabs.innerHTML = Object.keys(KNOW_CAT_LABELS).map(k=>
+    `<button class="pill-tab ${k===currentKnowCat?'active':''}" onclick="switchKnowCat('${k}')">${KNOW_CAT_LABELS[k]}</button>`
+  ).join('');
+}
+function switchKnowCat(cat){
+  currentKnowCat = cat;
+  currentFolderId = null;
+  renderKnowledgeCatTabs();
+  renderKnowledgeBase();
+}
+
+function getCurrentFolder(){
+  if(!currentFolderId) return null;
+  return (knowledgeData[currentKnowCat]||[]).find(f=>f.id===currentFolderId) || null;
+}
+
+function renderBreadcrumb(){
+  const bc = document.getElementById('knowBreadcrumb');
+  const folder = getCurrentFolder();
+  if(!folder){
+    bc.innerHTML = `<span>${KNOW_CAT_LABELS[currentKnowCat]}</span>`;
+  }else{
+    bc.innerHTML = `<span class="link" onclick="backToFolders()">${KNOW_CAT_LABELS[currentKnowCat]}</span><span>›</span><span>${escapeHtml(folder.name)}</span>`;
+  }
+}
+
+function backToFolders(){
+  currentFolderId = null;
+  renderKnowledgeBase();
+}
+
+function renderKnowledgeBase(){
+  renderBreadcrumb();
+  const container = document.getElementById('knowContent');
+  const addBtn = document.getElementById('btnAddKnowItem');
+  const uploadBtn = document.getElementById('btnUploadKnowItem');
+  const folder = getCurrentFolder();
+
+  if(!folder){
+    addBtn.textContent = '+ Thêm mục lớn';
+    addBtn.onclick = ()=>openNameModal('folder');
+    uploadBtn.style.display = 'none';
+    const folders = knowledgeData[currentKnowCat] || [];
+    container.className = 'folder-grid';
+    if(!folders.length){
+      container.innerHTML = `<div class="empty" style="grid-column:1/-1;"><h3>Chưa có mục nào</h3><p>Thêm mục lớn để bắt đầu tổ chức kiến thức ${KNOW_CAT_LABELS[currentKnowCat]}.</p></div>`;
+      return;
+    }
+    container.innerHTML = folders.map(f=>`
+      <div class="folder-card" onclick="openFolder('${f.id}')">
+        <div class="item-menu" onclick="event.stopPropagation()">
+          <button onclick="renameFolder('${f.id}')">Sửa</button>
+          <button class="danger" onclick="deleteFolder('${f.id}')">Xóa</button>
+        </div>
+        <div class="item-icon">📁</div>
+        <div class="item-name">${escapeHtml(f.name)}</div>
+        <div class="item-sub">${(f.files||[]).length} mục</div>
+      </div>`).join('');
+  }else{
+    addBtn.textContent = '+ Thêm ghi chú';
+    addBtn.onclick = ()=>openNameModal('file');
+    uploadBtn.style.display = 'inline-flex';
+    uploadBtn.onclick = ()=>openUploadModal();
+    const files = folder.files || [];
+    container.className = 'file-grid';
+    if(!files.length){
+      container.innerHTML = `<div class="empty" style="grid-column:1/-1;"><h3>Chưa có tệp nào</h3><p>Thêm ghi chú hoặc tải file (Word, Excel...) vào "${escapeHtml(folder.name)}".</p></div>`;
+      return;
+    }
+    container.innerHTML = files.map(fi=>`
+      <div class="file-card" onclick="${fi.isUpload ? `openFilePreview('${fi.id}')` : `openFileEditor('${fi.id}')`}">
+        <div class="item-menu" onclick="event.stopPropagation()">
+          ${!fi.isUpload ? `<button onclick="renameFile('${fi.id}')">Sửa</button>` : ''}
+          <button class="danger" onclick="deleteFile('${fi.id}')">Xóa</button>
+        </div>
+        <div class="item-icon">${getFileIcon(fi)}</div>
+        <div class="item-name">${escapeHtml(fi.name)}</div>
+        ${fi.isUpload ? `<div class="item-sub">${fmtSize(fi.size)}</div>` : ''}
+        <div class="item-badge">${fi.isUpload ? getExt(fi.name).toUpperCase() || 'FILE' : 'GHI CHÚ'}</div>
+      </div>`).join('');
+  }
+}
+
+function getExt(name){
+  const parts = (name||'').split('.');
+  return parts.length > 1 ? parts.pop() : '';
+}
+function getFileIcon(fi){
+  if(!fi.isUpload) return '📝';
+  const ext = getExt(fi.name).toLowerCase();
+  if(['doc','docx'].includes(ext)) return '📘';
+  if(['xls','xlsx','csv'].includes(ext)) return '📊';
+  if(['ppt','pptx'].includes(ext)) return '📽️';
+  if(ext==='pdf') return '📕';
+  return '📄';
+}
+function fmtSize(bytes){
+  if(!bytes) return '';
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(0) + ' KB';
+  return (bytes/(1024*1024)).toFixed(1) + ' MB';
+}
+
+function openFolder(id){
+  currentFolderId = id;
+  renderKnowledgeBase();
+}
+
+function openNameModal(mode, targetId){
+  nameModalMode = mode;
+  nameModalTargetId = targetId || null;
+  const titles = {folder:'Thêm mục lớn', file:'Thêm ghi chú', 'rename-folder':'Đổi tên mục lớn', 'rename-file':'Đổi tên tệp'};
+  document.getElementById('nameModalTitle').textContent = titles[mode] || 'Thêm mục';
+  document.getElementById('nameModalLabel').textContent = (mode==='file'||mode==='rename-file') ? 'Tên ghi chú' : 'Tên mục';
+  document.getElementById('nameInput').value = '';
+  if(mode==='rename-folder'){
+    const folder = (knowledgeData[currentKnowCat]||[]).find(f=>f.id===targetId);
+    if(folder) document.getElementById('nameInput').value = folder.name;
+  }else if(mode==='rename-file'){
+    const folder = getCurrentFolder();
+    const file = folder ? (folder.files||[]).find(fi=>fi.id===targetId) : null;
+    if(file) document.getElementById('nameInput').value = file.name;
+  }
+  document.getElementById('nameModalOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('nameInput').focus(), 50);
+}
+
+function renameFolder(id){
+  openNameModal('rename-folder', id);
+}
+function renameFile(id){
+  openNameModal('rename-file', id);
+}
+
+async function deleteFolder(id){
+  if(!confirm('Xóa mục lớn này và toàn bộ tệp bên trong?')) return;
+  const folder = (knowledgeData[currentKnowCat]||[]).find(f=>f.id===id);
+  if(folder){
+    for(const fi of (folder.files||[])) await deleteFileContent(fi.id);
+  }
+  knowledgeData[currentKnowCat] = (knowledgeData[currentKnowCat]||[]).filter(f=>f.id!==id);
+  await saveKnowledgeData();
+  renderKnowledgeBase();
+}
+
+async function deleteFile(id){
+  if(!confirm('Xóa tệp này?')) return;
+  const folder = getCurrentFolder();
+  if(!folder) return;
+  folder.files = (folder.files||[]).filter(fi=>fi.id!==id);
+  await saveKnowledgeData();
+  await deleteFileContent(id);
+  renderKnowledgeBase();
+}
+
+document.getElementById('nameForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('nameInput').value.trim();
+  if(!name){ document.getElementById('nameModalOverlay').classList.remove('open'); return; }
+
+  if(nameModalMode==='folder'){
+    if(!knowledgeData[currentKnowCat]) knowledgeData[currentKnowCat]=[];
+    knowledgeData[currentKnowCat].push({id:'fol_'+Date.now()+'_'+Math.random().toString(36).slice(2,8), name, files:[]});
+  }else if(nameModalMode==='file'){
+    const folder = getCurrentFolder();
+    if(folder){
+      if(!folder.files) folder.files=[];
+      folder.files.push({id:'file_'+Date.now()+'_'+Math.random().toString(36).slice(2,8), name, isUpload:false});
+    }
+  }else if(nameModalMode==='rename-folder'){
+    const folder = (knowledgeData[currentKnowCat]||[]).find(f=>f.id===nameModalTargetId);
+    if(folder) folder.name = name;
+  }else if(nameModalMode==='rename-file'){
+    const folder = getCurrentFolder();
+    const file = folder ? (folder.files||[]).find(fi=>fi.id===nameModalTargetId) : null;
+    if(file) file.name = name;
+  }
+  await saveKnowledgeData();
+  document.getElementById('nameModalOverlay').classList.remove('open');
+  renderKnowledgeBase();
+});
+document.getElementById('nameBtnCancel').addEventListener('click', ()=>document.getElementById('nameModalOverlay').classList.remove('open'));
+document.getElementById('nameModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='nameModalOverlay') e.currentTarget.classList.remove('open'); });
+
+/* ---- Lưu trữ nội dung tệp riêng (ghi chú hoặc dữ liệu file base64) ---- */
+const KB_FILE_PREFIX = 'kbfile:';
+async function getFileContent(id){
+  try{
+    const r = await window.storage.get(KB_FILE_PREFIX+id, false);
+    return r ? r.value : '';
+  }catch(e){ return ''; }
+}
+async function setFileContent(id, value){
+  try{ await window.storage.set(KB_FILE_PREFIX+id, value, false); }
+  catch(e){ console.error('Lỗi lưu nội dung tệp:', e); }
+}
+async function deleteFileContent(id){
+  try{ await window.storage.delete(KB_FILE_PREFIX+id, false); }catch(e){}
+}
+
+/* ---- Soạn nội dung ghi chú (trình soạn thảo kiểu Word) ---- */
+const rteContent = document.getElementById('fileContentEditable');
+let rteSavedRange = null;
+
+function rteSaveSelection(){
+  const sel = window.getSelection();
+  if(sel.rangeCount>0 && rteContent.contains(sel.anchorNode)){
+    rteSavedRange = sel.getRangeAt(0).cloneRange();
+  }
+}
+function rteRestoreSelection(){
+  rteContent.focus();
+  if(rteSavedRange){
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(rteSavedRange);
+  }
+}
+rteContent.addEventListener('mouseup', rteSaveSelection);
+rteContent.addEventListener('keyup', rteSaveSelection);
+
+function rteExec(cmd, val){
+  rteRestoreSelection();
+  document.execCommand(cmd, false, val);
+  rteSaveSelection();
+  rteUpdateToolbarState();
+}
+function rteUpdateToolbarState(){
+  try{
+    document.getElementById('rteBold').classList.toggle('active', document.queryCommandState('bold'));
+    document.getElementById('rteItalic').classList.toggle('active', document.queryCommandState('italic'));
+    document.getElementById('rteUnderline').classList.toggle('active', document.queryCommandState('underline'));
+    document.getElementById('rteStrike').classList.toggle('active', document.queryCommandState('strikeThrough'));
+  }catch(e){}
+}
+rteContent.addEventListener('mouseup', rteUpdateToolbarState);
+rteContent.addEventListener('keyup', rteUpdateToolbarState);
+
+document.getElementById('rteBold').addEventListener('click', ()=>rteExec('bold'));
+document.getElementById('rteItalic').addEventListener('click', ()=>rteExec('italic'));
+document.getElementById('rteUnderline').addEventListener('click', ()=>rteExec('underline'));
+document.getElementById('rteStrike').addEventListener('click', ()=>rteExec('strikeThrough'));
+document.getElementById('rteClearFormat').addEventListener('click', ()=>rteExec('removeFormat'));
+document.getElementById('rteAlignLeft').addEventListener('click', ()=>rteExec('justifyLeft'));
+document.getElementById('rteAlignCenter').addEventListener('click', ()=>rteExec('justifyCenter'));
+document.getElementById('rteAlignRight').addEventListener('click', ()=>rteExec('justifyRight'));
+
+document.getElementById('rteFontSize').addEventListener('change', (e)=>{
+  rteExec('fontSize', e.target.value);
+});
+
+document.getElementById('rteTextColor').addEventListener('input', (e)=>{
+  document.getElementById('rteTextColorSwatch').style.background = e.target.value;
+  rteExec('foreColor', e.target.value);
+});
+document.getElementById('rteHighlight').addEventListener('input', (e)=>{
+  document.getElementById('rteHighlightSwatch').style.background = e.target.value;
+  rteRestoreSelection();
+  if(!document.execCommand('hiliteColor', false, e.target.value)){
+    document.execCommand('backColor', false, e.target.value);
+  }
+  rteSaveSelection();
+});
+document.getElementById('rteClearHighlight').addEventListener('click', ()=>{
+  rteRestoreSelection();
+  if(!document.execCommand('hiliteColor', false, 'transparent')){
+    document.execCommand('backColor', false, 'transparent');
+  }
+  rteSaveSelection();
+});
+
+document.getElementById('rteListStyle').addEventListener('change', (e)=>{
+  const type = e.target.value;
+  if(!type) return;
+  rteRestoreSelection();
+  if(type==='decimal') document.execCommand('insertOrderedList');
+  else document.execCommand('insertUnorderedList');
+  const sel = window.getSelection();
+  let node = sel.anchorNode;
+  while(node && node.nodeName!=='UL' && node.nodeName!=='OL') node = node.parentNode;
+  if(node) node.style.listStyleType = type;
+  rteSaveSelection();
+  e.target.value = '';
+});
+
+/* Bảng biểu */
+const tablePopover = document.getElementById('tablePopover');
+const shapePopover = document.getElementById('shapePopover');
+document.getElementById('rteTableBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  shapePopover.classList.remove('open');
+  tablePopover.classList.toggle('open');
+});
+document.getElementById('rteShapeBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  tablePopover.classList.remove('open');
+  shapePopover.classList.toggle('open');
+});
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('#rteTableBtn') && !e.target.closest('#tablePopover')) tablePopover.classList.remove('open');
+  if(!e.target.closest('#rteShapeBtn') && !e.target.closest('#shapePopover')) shapePopover.classList.remove('open');
+});
+
+document.getElementById('tableInsertBtn').addEventListener('click', ()=>{
+  const rows = Math.max(1, Math.min(20, parseInt(document.getElementById('tableRows').value)||3));
+  const cols = Math.max(1, Math.min(10, parseInt(document.getElementById('tableCols').value)||3));
+  let html = '<table class="rte-table"><tbody>';
+  for(let r=0;r<rows;r++){
+    html += '<tr>';
+    for(let c=0;c<cols;c++) html += '<td>&nbsp;</td>';
+    html += '</tr>';
+  }
+  html += '</tbody></table><p><br></p>';
+  rteRestoreSelection();
+  document.execCommand('insertHTML', false, html);
+  rteSaveSelection();
+  tablePopover.classList.remove('open');
+});
+
+shapePopover.querySelectorAll('.shape-opt').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    const kind = opt.dataset.shape;
+    let style = 'display:inline-block;min-width:110px;min-height:46px;padding:10px 14px;margin:4px;vertical-align:middle;text-align:center;box-sizing:border-box;';
+    if(kind==='rect') style += 'background:#E1EBE0;border:2px solid #2F5233;border-radius:4px;';
+    if(kind==='rounded') style += 'background:#E1EBE0;border:2px solid #2F5233;border-radius:18px;';
+    if(kind==='circle') style += 'background:#DDE7F1;border:2px solid #2E5C8A;border-radius:50%;width:110px;height:110px;display:inline-flex;align-items:center;justify-content:center;';
+    if(kind==='note') style += 'background:#F3E7CC;border:2px solid #8F6A17;';
+    const html = `<span contenteditable="true" class="rte-shape" style="${style}">Nhập chữ...</span>&nbsp;`;
+    rteRestoreSelection();
+    document.execCommand('insertHTML', false, html);
+    rteSaveSelection();
+    shapePopover.classList.remove('open');
+  });
+});
+
+/* Gộp ô bảng */
+let mergeMode = false;
+let mergeStartCell = null;
+document.getElementById('rteMergeBtn').addEventListener('click', ()=>{
+  mergeMode = !mergeMode;
+  document.getElementById('rteMergeBtn').classList.toggle('active', mergeMode);
+  if(mergeStartCell) mergeStartCell.classList.remove('cell-selecting');
+  mergeStartCell = null;
+});
+rteContent.addEventListener('click', (e)=>{
+  if(!mergeMode) return;
+  const cell = e.target.closest('td,th');
+  if(!cell || !rteContent.contains(cell)) return;
+  e.preventDefault();
+  if(!mergeStartCell){
+    mergeStartCell = cell;
+    cell.classList.add('cell-selecting');
+  }else if(mergeStartCell === cell){
+    cell.classList.remove('cell-selecting');
+    mergeStartCell = null;
+  }else{
+    mergeCells(mergeStartCell, cell);
+    mergeStartCell.classList.remove('cell-selecting');
+    mergeStartCell = null;
+    mergeMode = false;
+    document.getElementById('rteMergeBtn').classList.remove('active');
+  }
+});
+function mergeCells(startCell, endCell){
+  const table = startCell.closest('table');
+  if(!table || table !== endCell.closest('table')) return;
+  const rows = Array.from(table.rows);
+  const startRow = startCell.parentElement.rowIndex, endRow = endCell.parentElement.rowIndex;
+  const startCol = startCell.cellIndex, endCol = endCell.cellIndex;
+  const r1 = Math.min(startRow,endRow), r2 = Math.max(startRow,endRow);
+  const c1 = Math.min(startCol,endCol), c2 = Math.max(startCol,endCol);
+
+  const topLeft = rows[r1].cells[c1];
+  let mergedContent = [];
+  for(let r=r1;r<=r2;r++){
+    for(let c=c1;c<=c2;c++){
+      const cell = rows[r].cells[c];
+      if(!cell) continue;
+      const text = cell.innerHTML.replace(/^&nbsp;$/,'').trim();
+      if(text) mergedContent.push(text);
+      if(cell !== topLeft) cell.remove();
+    }
+  }
+  topLeft.colSpan = (c2-c1+1);
+  topLeft.rowSpan = (r2-r1+1);
+  topLeft.innerHTML = mergedContent.length ? mergedContent.join('<br>') : '&nbsp;';
+}
+
+/* Placeholder cho shape khi focus/blur */
+rteContent.addEventListener('focusin', (e)=>{
+  if(e.target.classList && e.target.classList.contains('rte-shape') && e.target.textContent.trim()==='Nhập chữ...'){
+    e.target.textContent = '';
+  }
+});
+rteContent.addEventListener('focusout', (e)=>{
+  if(e.target.classList && e.target.classList.contains('rte-shape') && e.target.textContent.trim()===''){
+    e.target.textContent = 'Nhập chữ...';
+  }
+});
+
+async function openFileEditor(id){
+  const folder = getCurrentFolder();
+  if(!folder) return;
+  const file = (folder.files||[]).find(fi=>fi.id===id);
+  if(!file) return;
+  currentFileId = id;
+  document.getElementById('fileNameInput').value = file.name;
+  rteContent.innerHTML = '';
+  document.getElementById('fileModalOverlay').classList.add('open');
+  const content = await getFileContent(id);
+  rteContent.innerHTML = content || '';
+}
+document.getElementById('fileBtnSave').addEventListener('click', async ()=>{
+  const folder = getCurrentFolder();
+  if(!folder || !currentFileId) return;
+  const file = (folder.files||[]).find(fi=>fi.id===currentFileId);
+  if(!file) return;
+  const newName = document.getElementById('fileNameInput').value.trim();
+  file.name = newName || file.name;
+  await saveKnowledgeData();
+  await setFileContent(currentFileId, rteContent.innerHTML);
+  document.getElementById('fileModalOverlay').classList.remove('open');
+  renderKnowledgeBase();
+});
+document.getElementById('fileBtnCancel').addEventListener('click', ()=>document.getElementById('fileModalOverlay').classList.remove('open'));
+document.getElementById('fileModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='fileModalOverlay') e.currentTarget.classList.remove('open'); });
+
+/* ---- Tải file (Word/Excel/PDF...) lên ---- */
+const MAX_UPLOAD_BYTES = 3 * 1024 * 1024; // 3MB
+
+function openUploadModal(){
+  document.getElementById('uploadForm').reset();
+  document.getElementById('uploadPlaceholder').style.display = '';
+  document.getElementById('uploadSelected').style.display = 'none';
+  document.getElementById('uploadError').textContent = '';
+  document.getElementById('uploadFileInput').value = '';
+  selectedUploadFile = null;
+  document.getElementById('uploadModalOverlay').classList.add('open');
+}
+
+let selectedUploadFile = null;
+document.getElementById('uploadFileInput').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  const errEl = document.getElementById('uploadError');
+  errEl.textContent = '';
+  if(!file) return;
+  if(file.size > MAX_UPLOAD_BYTES){
+    errEl.textContent = `Tệp quá lớn (${fmtSize(file.size)}). Vui lòng chọn tệp dưới 3MB.`;
+    document.getElementById('uploadFileInput').value = '';
+    selectedUploadFile = null;
+    return;
+  }
+  selectedUploadFile = file;
+  document.getElementById('uploadPlaceholder').style.display = 'none';
+  document.getElementById('uploadSelected').style.display = '';
+  document.getElementById('uploadSelectedIcon').textContent = getFileIcon({isUpload:true, name:file.name});
+  document.getElementById('uploadSelectedName').textContent = file.name;
+  document.getElementById('uploadSelectedSize').textContent = fmtSize(file.size);
+});
+
+document.getElementById('uploadForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const folder = getCurrentFolder();
+  const errEl = document.getElementById('uploadError');
+  if(!folder){ document.getElementById('uploadModalOverlay').classList.remove('open'); return; }
+  if(!selectedUploadFile){ errEl.textContent = 'Vui lòng chọn một tệp.'; return; }
+
+  const saveBtn = document.getElementById('uploadBtnSave');
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Đang tải lên...';
+
+  try{
+    const dataUrl = await new Promise((resolve, reject)=>{
+      const reader = new FileReader();
+      reader.onload = ()=>resolve(reader.result);
+      reader.onerror = ()=>reject(new Error('Đọc tệp thất bại'));
+      reader.readAsDataURL(selectedUploadFile);
+    });
+    const base64 = dataUrl.split(',')[1] || '';
+    const id = 'file_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+    if(!folder.files) folder.files = [];
+    folder.files.push({
+      id, name: selectedUploadFile.name, isUpload:true,
+      mimeType: selectedUploadFile.type || 'application/octet-stream',
+      size: selectedUploadFile.size
+    });
+    await saveKnowledgeData();
+    await setFileContent(id, base64);
+    document.getElementById('uploadModalOverlay').classList.remove('open');
+    renderKnowledgeBase();
+  }catch(err){
+    errEl.textContent = 'Có lỗi khi tải tệp lên. Vui lòng thử lại.';
+    console.error(err);
+  }finally{
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Tải lên';
+  }
+});
+document.getElementById('uploadBtnCancel').addEventListener('click', ()=>document.getElementById('uploadModalOverlay').classList.remove('open'));
+document.getElementById('uploadModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='uploadModalOverlay') e.currentTarget.classList.remove('open'); });
+
+/* ---- Xem & tải xuống tệp đã upload ---- */
+let previewFileId = null;
+function openFilePreview(id){
+  const folder = getCurrentFolder();
+  if(!folder) return;
+  const file = (folder.files||[]).find(fi=>fi.id===id);
+  if(!file) return;
+  previewFileId = id;
+  document.getElementById('previewIcon').textContent = getFileIcon(file);
+  document.getElementById('previewName').textContent = file.name;
+  document.getElementById('previewMeta').textContent = `${fmtSize(file.size)} · ${getExt(file.name).toUpperCase()}`;
+  document.getElementById('previewModalOverlay').classList.add('open');
+}
+document.getElementById('previewBtnDownload').addEventListener('click', async ()=>{
+  const folder = getCurrentFolder();
+  if(!folder || !previewFileId) return;
+  const file = (folder.files||[]).find(fi=>fi.id===previewFileId);
+  if(!file) return;
+  const btn = document.getElementById('previewBtnDownload');
+  btn.disabled = true;
+  btn.textContent = 'Đang tải...';
+  try{
+    const base64 = await getFileContent(previewFileId);
+    const byteChars = atob(base64);
+    const byteNumbers = new Array(byteChars.length);
+    for(let i=0;i<byteChars.length;i++) byteNumbers[i] = byteChars.charCodeAt(i);
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], {type:file.mimeType || 'application/octet-stream'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }catch(err){
+    console.error(err);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = '⬇ Tải xuống';
+  }
+});
+document.getElementById('previewBtnClose').addEventListener('click', ()=>document.getElementById('previewModalOverlay').classList.remove('open'));
+document.getElementById('previewModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='previewModalOverlay') e.currentTarget.classList.remove('open'); });
+
+loadKnowledgeAll();
+</script>
+</body>
+</html>
